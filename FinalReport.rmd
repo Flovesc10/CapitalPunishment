@@ -1,7 +1,7 @@
 ---
 title: "GSS challange More Data"
-author: "Put your name here!"
-date: "put the date here"
+author: "Cristal Hernandez"
+date: " 11/24/2026"
 output: html_document
 ---
 
@@ -27,10 +27,21 @@ mydata <- na.omit(mydata)
 
 <!--In this section you explain what you are trying to show.  Where did the data come from?  What is the research or other question you are trying to answer?.  If you skimp in this section expect to be marked down in your grade. Paint a picture of the project a couple of paragraphs is expected!-->
 
-Is attitude toward capitol punishment (cappun) independent of race (race)?
-If not, then whose view differs from whom??
+The question Is, is attitude toward capitol punishment (cappun) independent of race (race)?
+If not, then whose view differs from whom?? we are going to investigates whether respondents' views on capital punishment differ across the racial categories White, Black, and Other
+The Data used in this project comes from GSS 2016 Data.  
 
-# Methods
+$H_0$ The is No relationship between attitude towards capital punishment and race.  
+
+$H_A$  There IS a relationship between attitude towards capital punishment and race.  
+
+
+
+# Methods  
+
+The Race variable consist of three categories White, Black. and Other. Making it Categorical.  
+
+Capital punishment variable consists of two categories, favor and opposition. Making it Categorical.  
 
 <!--Decide on your methods:  use "variable analysis" or other appropriate descriptors.  Make sure to choose at least one graphical method and at least one numerical method. Discuss what data manipulations may be needed for example subsetting or other binning procedures and what sort of graphical displays and inferential tools will be used!-->
 
@@ -40,7 +51,17 @@ If not, then whose view differs from whom??
 
 ## Descriptive Results
 
-### Graphical Descriptive Results
+### Graphical Descriptive Results  
+
+```{r}
+barchartGC(~race + cappun, data=mydata)
+barchartGC(~race + cappun, data=mydata, type="percent")
+```    
+
+
+The first chart shows the frequency of respondents who favor or oppose capital punishment with in the three racial categories. The second graph shows the percentages within each racial category. The results show that 65.1% of White respondents favor capital punishment, compared to 42.6% of Black respondents and 55.2% of respondents categorized as Other. The graphs suggest that attitudes toward capital punishment depend across racial categories.  
+
+
 
 <!--Graphical results here.  Make sure to show your code.  Provide appropriate labels for axes, giving units if possible, and provide a good title for the graph, too.  Use the graphical results to describe the patterns if any that exist in the data as focused toward the research question. Bottom line is to explain the features of the graph that are relevant to conforming or departing to what is expected by your null hypothesis !-->
 
@@ -50,7 +71,18 @@ If not, then whose view differs from whom??
 
 
 
-### Numerical Descriptive Results
+### Numerical Descriptive Results  
+
+```{r}
+table1 <- xtabs(~race + cappun, data=mydata)
+
+rowPerc(table1)
+
+colPerc(table1)
+```  
+
+The numerical results demonstrate the differences in attitudes toward capital punishment.As stated before % show that 65.10% of Whites favor capital punishment, compared to 42.63% of Black and 55.20% of those categorized as Other. compared to 57.37% of Black who oppose capital punishment, compared to 34.90% of Whites and 44.80% of those categorized as Other. The percentages further show that White respondents represent 79.80% of those who favor capital punishment and 65.38% of those who oppose it. Black respondents represent 11.72% of those who favor and 24.11% of those who oppose capital punishment. Overall, these numerical results suggest that attitudes toward capital punishment vary across racial categories.
+
 
 <!--Numerical results go here. Use the numerical results to describe the patterns if any that exist in the data as focused toward the research question!-->
 
@@ -61,16 +93,44 @@ If not, then whose view differs from whom??
 
 
 
-## Inferential Results
+## Inferential Results  
+
+```{r}
+chisq.test(table1)
+chisqtestGC(table1)
+```
+
+The inferential results show a significant relationship between race and attitudes towards capital punishment. The test resulted in a test statistic of 80.4 and a P-Value below 2.2e-16. Because the P-value is below the 0.05, we reject the $H_0$. These results give enough evidence to prove that attitudes towards capital punishment are not independent of race. 
+
 
 <!--State hypothesis clearly.  Make sure your discussion of the inferential test covers all the aspects that the test output produces, such as test statistic, p-value etc.  Make a decision about the null hypothesis, explain the assumptions on which the selected test/procedure was based, and why the chosen procedure satisfys the assumptions and is appropriate to answer the research question!-->
 
 `
 
 
-## More data version
+## More data version 
 
 
-# Discussion and Conclusion
+```{r}
+fisherXY(mydata$race,mydata$cappun)
+```
+
+The fisherXY test results shows all races have a statistically significant difference between them in opposing/favoring capital punishment, as each one has a P value less than 0.05. They also each have different odds ratio.  
+
+White and Other P-Value  0.002607  
+
+Black and Other P-Value  0.001564  
+
+White and Black P-Value  2.2e-16  
+
+
+
+# Discussion and Conclusion  
+
+In conclusion the results demonstrate a statistically significant relationship between race and attitudes toward capital punishment.The analysis illustrates that Whites were more likely to favor capital punishment, while Blacks were more likely to oppose it.Those categorized as Other were more likely to favor capital punishment, although their responses were closer in comparison. The chi test confirmed that race and attitudes toward capital punishment were not independent, and the FisherXY tests identified significant differences between all three racial comparisons. Therefore, the null hypothesis is rejected, and the findings support the alternative hypothesis that there is a relationship between race and attitudes toward capital punishment.
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
+
+
+
+
