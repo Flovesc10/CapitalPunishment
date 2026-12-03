@@ -114,8 +114,7 @@ The inferential results show a significant relationship between race and attitud
 ```{r}
 fisherXY(mydata$race,mydata$cappun)
 ```
-
-The fisherXY test results shows all races have a statistically significant difference between them in opposing/favoring capital punishment, as each one has a P value less than 0.05. They also each have different odds ratio.  
+The fisherXY test results show that all three racial comparisons have statistically significant differences in opinions regarding favoring or opposing capital punishment, as each p-value is less than 0.05. The p-values represent the probability of observing differences this extreme, or more extreme, if there were actually no association between racial category and opinion. Since all three p-values are below 0.05, we reject the null hypothesis for each comparison.
 
 White and Other P-Value  0.002607  
 
